@@ -1,0 +1,124 @@
+:root{
+  --bg: #070814;
+  --panel: rgba(10,14,20,0.6);
+  --card: rgba(8,12,18,0.6);
+  --accent: #00d1ff;
+  --accent2: #7c4dff;
+  --muted: #9fbfd8;
+  --text: #cfe9ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg,#05060a 0%, #0b0f1a 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr 380px;
+  gap:18px;
+  padding:18px;
+  height:100vh;
+}
+
+.panel{
+  background:var(--panel);
+  border-radius:10px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 8px 24px rgba(2,6,10,0.6);
+}
+
+.left{display:flex;flex-direction:column;gap:12px}
+.left h2,.right h2{margin:0 0 6px 0;color:var(--accent)}
+.buttons{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.action{
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+  padding:12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  letter-spacing:0.3px;
+  transition:transform .12s, box-shadow .12s, border-color .12s;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+}
+.action:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,209,255,0.06);border-color:rgba(0,209,255,0.12)}
+.action:active{transform:translateY(0)}
+
+.center{display:flex;flex-direction:column;gap:12px}
+.center header h1{font-size:18px;margin:0;color:var(--accent2)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.stat-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.stat-card .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.stat-card .value{font-size:28px;font-weight:700;color:var(--text);transition:transform .3s}
+.stat-card.pulse{animation:pulse 600ms ease}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+.simulation-area .sim-placeholder{margin-top:14px;height:320px;border-radius:10px;background:linear-gradient(135deg, rgba(20,24,36,0.6), rgba(8,10,16,0.4));display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px dashed rgba(255,255,255,0.03)}
+
+.right .chart{width:100%;height:100%;min-height:420px;margin-top:6px}
+
+.info{font-size:12px;color:var(--muted);margin-top:8px}
+
+@media (max-width:1000px){
+  .app{grid-template-columns:1fr;grid-auto-rows:auto;height:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 灾害弹窗与警告样式 */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,10,0.6);z-index:60}
+.modal.hidden{display:none}
+.modal-content{background:linear-gradient(180deg,#0b0f1a,#090b10);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);width:360px;box-shadow:0 12px 34px rgba(2,6,10,0.7);animation:pop .16s ease}
+@keyframes pop{from{transform:translateY(-8px) scale(.98);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.modal-content h3{margin:0 0 8px 0;color:#ff7b7b}
+.modal-content p{margin:0;color:#d6d6d6;font-size:14px}
+.modal-content button{background:#ff7b7b;border:none;padding:8px 12px;border-radius:8px;font-weight:700;color:#111;cursor:pointer}
+
+.risk-badge{margin-top:8px;font-size:12px;padding:6px 8px;border-radius:8px;display:inline-block;color:var(--muted);background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+.stat-card.high-risk{border-color:rgba(255,80,80,0.18);box-shadow:0 10px 24px rgba(255,120,120,0.03)}
+.stat-card.high-risk .value{color:#ff7b7b}
+.stat-card.high-risk .risk-badge{background:rgba(255,80,80,0.04);color:#ff7b7b;border-color:rgba(255,80,80,0.16);box-shadow:0 6px 18px rgba(255,80,80,0.04)}
+
+.warning-flash{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:55;animation:flash 900ms ease-in-out}
+@keyframes flash{0%{opacity:0}20%{opacity:0.9}100%{opacity:0}}
+.sim-shake{animation:shake 700ms ease}
+@keyframes shake{0%{transform:translateY(0)}25%{transform:translateY(-8px)}50%{transform:translateY(4px)}75%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+.risk-pulse{animation:warnPulse 900ms ease-in-out}
+@keyframes warnPulse{0%{box-shadow:0 0 0 rgba(255,80,80,0.0)}30%{box-shadow:0 10px 28px rgba(255,80,80,0.08)}100%{box-shadow:0 0 0 rgba(255,80,80,0.0)}}
+
+/* Particle & flow canvases */
+#particle-canvas, #flow-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#particle-canvas{z-index:0;mix-blend-mode:screen;opacity:0.92}
+#flow-canvas{z-index:30}
+
+.app{position:relative;z-index:20}
+.center{position:relative;z-index:25}
+
+/* HUD */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;margin:8px 0;border-radius:10px;background:linear-gradient(90deg, rgba(10,14,20,0.6), rgba(8,10,16,0.46));border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,10,0.6);backdrop-filter:blur(6px)}
+.hud-left .hud-title{color:var(--accent);font-weight:700;font-size:13px}
+.hud-left .hud-sub{color:var(--muted);font-size:12px}
+.hud-meters{display:flex;gap:8px;align-items:center}
+.meter{display:flex;flex-direction:column;gap:6px;min-width:74px}
+.meter-label{font-size:11px;color:var(--muted)}
+.meter-bar{height:8px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:inset 0 6px 16px rgba(0,209,255,0.04);transition:width 700ms cubic-bezier(.2,.9,.3,1)}
+.hud-right{display:flex;gap:12px;align-items:center;color:var(--muted)}
+.status-dot{width:10px;height:10px;border-radius:50%;background:rgba(124,77,255,0.9);box-shadow:0 0 12px rgba(124,77,255,0.22)}
+
+.stat-card.glow{box-shadow:0 8px 28px rgba(0,209,255,0.07),0 0 18px rgba(124,77,255,0.06);border-color:rgba(0,209,255,0.16);transform:translateY(-2px)}
+
+/* subtle grid overlay for HUD */
+.hud::before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;border-radius:10px;pointer-events:none;background-image:linear-gradient(0deg, rgba(255,255,255,0.01) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);background-size:100% 40px,40px 100%;mix-blend-mode:overlay}
+
+/* small data flow dot (fallback) */
+.data-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(0,209,255,0.06)}

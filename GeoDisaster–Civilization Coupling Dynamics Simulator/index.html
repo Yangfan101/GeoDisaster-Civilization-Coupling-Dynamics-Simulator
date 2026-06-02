@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Civilization-Disaster Dynamic Balance Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+  <canvas id="flow-canvas"></canvas>
+  <div class="app">
+    <aside class="panel left">
+      <h2>控制面板</h2>
+      <div class="buttons">
+        <button class="action" data-action="develop">发展工业</button>
+        <button class="action" data-action="mine">开采资源</button>
+        <button class="action" data-action="tech">科技投资</button>
+        <button class="action" data-action="restore">生态修复</button>
+        <button class="action" data-action="dam">建设水坝</button>
+      </div>
+      <div class="info">说明：点击按钮会改变四项核心指标（带动画）</div>
+    </aside>
+
+    <main class="center">
+      <header>
+        <h1>文明 — 地质灾害 耦合模型</h1>
+      </header>
+
+      <div class="hud" aria-hidden="false">
+        <div class="hud-left">
+          <div class="hud-title">Complex Systems Lab</div>
+          <div class="hud-sub">地球系统模拟 · 灾害监测</div>
+        </div>
+        <div class="hud-center">
+          <div class="hud-meters">
+            <div class="meter"><div class="meter-label">Civilization</div><div class="meter-bar"><div id="hud-civ" class="meter-fill" style="width:50%"></div></div></div>
+            <div class="meter"><div class="meter-label">Ecology</div><div class="meter-bar"><div id="hud-eco" class="meter-fill" style="width:50%"></div></div></div>
+            <div class="meter"><div class="meter-label">Risk</div><div class="meter-bar"><div id="hud-risk" class="meter-fill" style="width:30%"></div></div></div>
+            <div class="meter"><div class="meter-label">Happiness</div><div class="meter-bar"><div id="hud-happy" class="meter-fill" style="width:50%"></div></div></div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="status-dot"></div>
+          <div class="hud-time" id="hud-time"></div>
+        </div>
+      </div>
+
+      <section class="stats">
+        <div class="stat-card" id="card-civ">
+          <div class="label">Civilization</div>
+          <div class="value" id="val-civ">50</div>
+        </div>
+
+        <div class="stat-card" id="card-eco">
+          <div class="label">Ecology</div>
+          <div class="value" id="val-eco">50</div>
+        </div>
+
+        <div class="stat-card" id="card-risk">
+          <div class="label">Disaster Risk</div>
+          <div class="value" id="val-risk">30</div>
+          <div class="risk-badge" id="risk-badge">安全</div>
+        </div>
+
+        <div class="stat-card" id="card-happy">
+          <div class="label">Happiness</div>
+          <div class="value" id="val-happy">50</div>
+        </div>
+      </section>
+
+      <section class="simulation-area">
+        <div class="sim-placeholder">文明与地球动态区域（占位）</div>
+      </section>
+    </main>
+
+    <aside class="panel right">
+      <h2>实时数据图表</h2>
+      <div id="chart" class="chart"></div>
+    </aside>
+  </div>
+
+  <!-- 灾害弹窗 -->
+  <div id="disaster-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <h3 id="disaster-title">灾害：地震</h3>
+      <p id="disaster-reason">示例原因</p>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+        <button id="disaster-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
